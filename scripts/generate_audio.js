@@ -9,11 +9,11 @@ dotenv.config();
 const manifestPath = path.join(root, 'scripts', 'elevenlabs_manifest.json');
 const outputDir = path.join(root, 'public', 'assets', 'audio');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-const apiKey = process.env.ELEVENLABS_API_KEY;
-const voiceId = process.env.ELEVENLABS_VOICE_ID;
+const apiKey = process.env.ELEVENLABS_API_KEY || process.env.VITE_ELEVENLABS_API_KEY;
+const voiceId = process.env.ELEVENLABS_VOICE_ID || process.env.VITE_ELEVENLABS_VOICE_ID;
 console.log('Loaded Voice ID:', voiceId);
 console.log('Voice ID length:', voiceId?.length);
-const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
+const modelId = process.env.ELEVENLABS_MODEL_ID || process.env.VITE_ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
 const preview = process.argv.includes('--preview');
 const force = process.argv.includes('--force');
 
