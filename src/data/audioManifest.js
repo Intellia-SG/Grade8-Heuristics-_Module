@@ -649,5 +649,20 @@ export const narrationAudio = {
   },
   "q-w10-q10-hint": {
     "text": "Here is a hint. The goal and available information guide the strategy choice."
+  },
+  "wonder-0": {
+    "text": "A heuristic is a useful strategy for making progress on a problem. You might draw a diagram, look for a pattern, work backwards or make an organised list."
+  },
+  "wonder-1": {
+    "text": "Which strategy would help you make the information clearer?"
+  },
+  "reflect-0": {
+    "text": "You have explored different heuristics and learned how to choose a useful strategy for an unfamiliar problem."
+  },
+  "reflect-1": {
+    "text": "Which strategy will you choose first next time, and why?"
+  },
+  "encourage-0": {
+    "text": "Good reasoning. Keep testing your strategies and checking your answers."
   }
 };
