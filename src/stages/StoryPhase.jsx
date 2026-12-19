@@ -1,0 +1,25 @@
+import React,{useEffect,useState} from 'react';
+import { BgSymbols } from '../components/TopNav.jsx';
+import { narrate,stopNarration } from '../audio.js';
+import { storySlideNarration } from '../data/narration.js';
+const slides=[
+ {title:'The challenge at Summit School',tag:'A story about mathematical reasoning',icon:'🧭',body:'Nova and the maths club are planning a charity fair. They have a budget, a timetable and several activities to organise. The information is spread across the problem, so Nova must decide what matters first.',quote:'Understand the problem before choosing a calculation.',tip:'Underline the goal, list the facts and notice what is missing.'},
+ {title:'Choose a strategy, not a shortcut',tag:'Story stop 1 · Heuristics',icon:'🧠',body:'A heuristic is a practical strategy that helps solve a problem. Nova can draw a diagram, make a table, look for a pattern, work backwards or test a sensible guess.',quote:'A strategy guides your thinking; it is not a guaranteed formula.',tip:'Choose a strategy that fits the information and the question.'},
+ {title:'Make the information visible',tag:'Story stop 2 · Draw a diagram',icon:'📐',body:'The club needs to place stalls in a rectangular hall. Nova sketches the hall, labels the known side lengths and marks the entrance. The diagram makes the relationships easier to see.',quote:'A clear, labelled diagram can turn words into a model.',tip:'Label units and include only details that help solve the problem.'},
+ {title:'Look for a pattern',tag:'Story stop 3 · Pattern and table',icon:'🔷',body:'The club arranges chairs in rows. Each new row has two more chairs than the previous row. Nova records the row number and chair count in a table, then describes the rule.',quote:'A table helps organise pairs of related values.',tip:'Check the difference or multiplier between consecutive terms.'},
+ {title:'Reverse the steps',tag:'Story stop 4 · Work backwards',icon:'↩️',body:'Nova is given the final amount after two changes. She reverses the last change first, then undoes the earlier change to recover the starting amount.',quote:'Undo operations in the reverse order.',tip:'Addition is undone by subtraction; multiplication by division.'},
+ {title:'Try, check and improve',tag:'Story stop 5 · Guess, check, improve',icon:'🎯',body:'A puzzle asks how many adult and child tickets were sold. Nova makes a reasonable trial, checks the total and the difference against the clues, then adjusts the trial if needed.',quote:'A guess becomes useful when you test it against every condition.',tip:'Record each trial so you can see how your adjustment changes the result.'},
+ {title:'Make an organised list',tag:'Story stop 6 · Systematic listing',icon:'🗂️',body:'Nova needs to find all possible combinations for the fair game prizes. Instead of guessing, she makes an organised list and records each possibility once. This helps her avoid missing or repeating a case.',quote:'A systematic list makes sure every possibility is considered.',tip:'Choose a clear order and cross off each possibility as you record it.'},
+ {title:'Check whether it makes sense',tag:'Story stop 7 · Estimate and verify',icon:'🌟',body:'Nova estimates the total before calculating exactly. After solving, she compares the answer with the estimate, checks the units and rereads the question to make sure she answered what was asked.',quote:'A correct method still needs a reasonableness check.',tip:'Estimate, calculate, compare and explain.'}
+];
+export default function StoryPhase({muted,onNext}) {
+ const [index,setIndex]=useState(0),slide=slides[index];
+ useEffect(()=>{stopNarration();if(!muted)narrate(storySlideNarration(index),true);return ()=>stopNarration();},[muted,index]);
+ const change=n=>{stopNarration();setIndex(n);};
+ return <section className="phase-shell"><BgSymbols/><div className="glass-card phase-card story-card">
+  <div className="phase-band story-band"/><div className="story-top"><div className="eyebrow orange">📖 PHASE 2 · NOVA'S STORY</div><span className="slide-count">SLIDE {index+1} / {slides.length}</span></div>
+  <div className="story-layout"><div className="story-art reasoning-story-art"><img src={`/assets/images/story-${index+1}.webp`} alt={`Nova and classmates: ${slide.tag}`} /><div className="art-caption">NOVA'S REASONING NOTEBOOK</div></div>
+   <div className="story-copy"><div className="story-tag">{slide.tag}</div><h2 className="phase-title">{slide.title}</h2><p>{slide.body}</p><blockquote>{slide.quote}</blockquote><div className="story-tip">💡 <b>Think about it:</b> {slide.tip}</div></div></div>
+  <div className="story-controls"><div className="dots">{slides.map((s,i)=><button key={s.title} className={i===index?'dot active':'dot'} onClick={()=>change(i)} aria-label={`Go to slide ${i+1}`}/>)}</div><div className="control-buttons"><button className="btn-secondary" onClick={()=>change(Math.max(0,index-1))} disabled={index===0}>← Back</button>{index<slides.length-1?<button className="btn-primary" onClick={()=>change(index+1)}>Next slide →</button>:<button className="btn-primary" onClick={onNext}>Open the reasoning lab →</button>}</div></div>
+ </div></section>;
+}
