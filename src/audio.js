@@ -4,7 +4,7 @@ let muted = false;
 let currentAudio = null;
 let generation = 0;
 
-const textToAudio = new Map(Object.entries(narrationAudio).map(([key, value]) => [value.text, `/assets/audio/${key}.mp3`]));
+const textToAudio = new Map(Object.entries(narrationAudio).map(([key, value]) => [value.text, `/assets/audio/${key}.mp3?v=2`]));
 const elevenLabsCache = new Map();
 
 export function say(text, style = 'normal') { return { text, style }; }
